@@ -4,3 +4,10 @@ dist
 build
 __pycache__
 *.pyc
+node_modules
+.env
+dist
+build
+coverage
+npm-debug.log
+Dockerfile.dev

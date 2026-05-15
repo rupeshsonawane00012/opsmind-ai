@@ -1,50 +1,48 @@
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate
+} from "react-router-dom";
+
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+
+function PrivateRoute({ children }) {
+
+  const token = localStorage.getItem("token");
+
+  return token ? children : <Navigate to="/login" />;
+}
+
 export default function App() {
+
   return (
-    <div style={{
-      background: "#0f172a",
-      minHeight: "100vh",
-      color: "white",
-      padding: "40px",
-      fontFamily: "Arial"
-    }}>
-      <h1 style={{ fontSize: "48px", color: "#22d3ee" }}>
-        OpsMind AI
-      </h1>
+    <BrowserRouter>
 
-      <p>
-        AI Powered DevOps Monitoring Platform
-      </p>
+      <Routes>
 
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(3,1fr)",
-        gap: "20px",
-        marginTop: "40px"
-      }}>
-        <div style={{
-          background: "#1e293b",
-          padding: "20px",
-          borderRadius: "10px"
-        }}>
-          AI Incident Detection
-        </div>
+        <Route path="/login" element={<Login />} />
 
-        <div style={{
-          background: "#1e293b",
-          padding: "20px",
-          borderRadius: "10px"
-        }}>
-          Kubernetes Monitoring
-        </div>
+        <Route path="/register" element={<Register />} />
 
-        <div style={{
-          background: "#1e293b",
-          padding: "20px",
-          borderRadius: "10px"
-        }}>
-          Prometheus Metrics
-        </div>
-      </div>
-    </div>
+        <Route
+          path="/dashboard"
+          element={
+            <PrivateRoute>
+              <Dashboard />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="*"
+          element={<Navigate to="/login" />}
+        />
+
+      </Routes>
+
+    </BrowserRouter>
   );
 }
