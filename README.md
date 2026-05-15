@@ -1,6 +1,3 @@
-# OpsMind AI
-
-AI-powered DevOps Monitoring Platform.
 # OpsMind AI 
 
 ## AI-Powered Cloud Native DevOps Monitoring Platform
